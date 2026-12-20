@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracker</title>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script>try{var t=localStorage.getItem("ept_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>if(!localStorage.getItem("ept_token"))location.replace("login.html");</script>
+</head>
+<body>
+<a class="skip-link" href="#view">Skip to content</a>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">₹</span><span>Expense Tracker</span></div>
+    <nav class="nav" id="nav">
+      <a href="#/dashboard" data-route="dashboard"><span data-icon="dashboard"></span>Dashboard</a>
+      <a href="#/transactions" data-route="transactions"><span data-icon="transactions"></span>Transactions</a>
+      <a href="#/income" data-route="income"><span data-icon="income"></span>Income</a>
+      <a href="#/expenses" data-route="expenses"><span data-icon="expense"></span>Expenses</a>
+      <a href="#/budgets" data-route="budgets"><span data-icon="budgets"></span>Budgets</a>
+      <a href="#/savings" data-route="savings"><span data-icon="savings"></span>Savings Goals</a>
+      <a href="#/bills" data-route="bills"><span data-icon="bills"></span>Recurring Bills</a>
+      <a href="#/reports" data-route="reports"><span data-icon="reports"></span>Reports</a>
+      <a href="#/settings" data-route="settings"><span data-icon="settings"></span>Settings</a>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="side-btn" id="themeToggle" type="button"><span id="themeIcon"></span><span id="themeLabel">Dark mode</span></button>
+      <div class="user-chip">
+        <span class="avatar" id="userAvatar" aria-hidden="true">S</span>
+        <div><strong id="userName">Shaisri</strong><small id="userCurrency">INR ₹</small></div>
+        <button class="icon-btn" id="logoutBtn" type="button" aria-label="Log out" data-icon-btn="logout"></button>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="content">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" data-icon-btn="menu"></button>
+      <span>Expense Tracker</span>
+    </header>
+    <main class="main" id="view" tabindex="-1"><div class="loading">Loading…</div></main>
+  </div>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/transactions.js"></script>
+<script src="js/budgets.js"></script>
+<script src="js/savings.js"></script>
+<script src="js/bills.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
