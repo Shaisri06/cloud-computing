@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitTrack Pro | Login</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
+<body class="authpage">
+<form id="af" class="card authbox">
+  <h1>💪 FitTrack Pro</h1><p class="muted">Personal Fitness &amp; Wellness Management</p>
+  <div class="tabs"><button type="button" class="on" data-m="login">Login</button><button type="button" data-m="register">Register</button></div>
+  <label class="rg" hidden>Full name<input id="name" value="Shaisri" maxlength="50"></label>
+  <label>Email<input id="email" type="email" required autocomplete="email"></label>
+  <label>Password<input id="password" type="password" required minlength="6" autocomplete="current-password"></label>
+  <label class="rg" hidden>Confirm password<input id="confirm" type="password" minlength="6"></label>
+  <p id="err" class="err"></p>
+  <button class="btn wide" id="go">Login</button>
+</form>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/login.js"></script>
+</body></html>
