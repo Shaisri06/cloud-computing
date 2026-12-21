@@ -7,7 +7,7 @@
   const useLocalApi = location.protocol === 'file:' || (location.hostname === 'localhost' && devStaticPorts.includes(location.port));
 
   window.APP_CONFIG = {
-    API_URL: useLocalApi ? 'http://localhost:5000/api' : '/api',
+    API_URL: useLocalApi ? 'http://localhost:5000/api' : 'https://personal-expense-tracker-api-fg78.onrender.com/api',,
     CATEGORIES: {
       income: ['Salary', 'Allowance', 'Freelance', 'Business', 'Investment', 'Gift', 'Other'],
       expense: ['Food', 'Shopping', 'Transport', 'Education', 'Healthcare', 'Entertainment', 'Rent', 'Recharge', 'Bills', 'Other']
