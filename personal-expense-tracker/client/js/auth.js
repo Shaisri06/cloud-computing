@@ -27,6 +27,7 @@
     location.replace('index.html');
   }
 
+  
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     errorBox.hidden = true;

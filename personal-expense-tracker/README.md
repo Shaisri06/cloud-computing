@@ -1,17 +1,17 @@
 # Personal Expense Tracker
 
 Full-stack web app for managing income, expenses, budgets, savings goals and recurring bills.
-**Stack:** HTML / CSS / JavaScript · Node.js + Express · MongoDB (Mongoose) · Chart.js · JWT auth.
+**Stack:** HTML / CSS / JavaScript · Node.js + Express · NeonDB (PostgreSQL)|PostgreSQL|DATABASE_URL (NeonDB (PostgreSQL)|PostgreSQL|DATABASE_URL) · Chart.js · JWT auth.
 
 ## Run it locally
 
-You need **Node.js 18+** and **MongoDB** (local install or a free MongoDB Atlas cluster).
+You need **Node.js 18+** and **NeonDB (PostgreSQL)|PostgreSQL|DATABASE_URL** (local install or a free NeonDB (PostgreSQL)|PostgreSQL|DATABASE_URL Atlas cluster).
 
 ```bash
 cd server
 npm install
 # server/.env is already created with a random JWT_SECRET.
-# Edit MONGODB_URI in it if you use Atlas or a non-default MongoDB.
+# Edit NeonDB (PostgreSQL)|PostgreSQL|DATABASE_URL_URI in it if you use Atlas or a non-default NeonDB (PostgreSQL)|PostgreSQL|DATABASE_URL.
 npm run seed     # optional: demo account + sample data
 npm start
 ```
@@ -29,7 +29,7 @@ Or create your own account on the register page.
 personal-expense-tracker/
 ├── client/            index.html, login.html, register.html, css/, js/, assets/
 └── server/
-    ├── .env           PORT, MONGODB_URI, JWT_SECRET, CLIENT_ORIGIN
+    ├── .env           PORT, NeonDB (PostgreSQL)|PostgreSQL|DATABASE_URL_URI, JWT_SECRET, CLIENT_ORIGIN
     └── src/           config/ models/ controllers/ routes/ middleware/ services/ app.js server.js seed.js
 ```
 
@@ -56,8 +56,8 @@ personal-expense-tracker/
 ## Deployment
 
 1. Push to GitHub.
-2. **MongoDB Atlas:** create a cluster, a database user, allow network access, and copy the connection string. Include the database name: `mongodb+srv://user:pass@cluster/personal_expense_tracker`.
-3. **Render (backend):** new Web Service, root directory `server`, build `npm install`, start `npm start`. Set `MONGODB_URI`, `JWT_SECRET` (long random string) and `CLIENT_ORIGIN` (your Vercel URL).
+2. **NeonDB (PostgreSQL)|PostgreSQL|DATABASE_URL Atlas:** create a cluster, a database user, allow network access, and copy the connection string. Include the database name: `NeonDB (PostgreSQL)|PostgreSQL|DATABASE_URL+srv://user:pass@cluster/personal_expense_tracker`.
+3. **Render (backend):** new Web Service, root directory `server`, build `npm install`, start `npm start`. Set `NeonDB (PostgreSQL)|PostgreSQL|DATABASE_URL_URI`, `JWT_SECRET` (long random string) and `CLIENT_ORIGIN` (your Vercel URL).
 4. **Vercel (frontend, optional):** deploy the `client` folder as a static site, and set `API_URL` in `client/js/config.js` to `https://<your-render-app>.onrender.com/api`.
    Skip this step to serve everything from Render alone: no config change needed.
 
@@ -65,3 +65,14 @@ personal-expense-tracker/
 
 - Reminders for bills are shown inside the app (overdue / due soon). Email or push reminders would need a scheduled backend job.
 - The login endpoints have a simple in-memory rate limit; use a shared store if you run multiple server instances.
+
+
+## NeonDB setup (PostgreSQL)
+
+1. Create a new project in Neon and copy its pooled connection string.
+2. In `server/.env`, set `DATABASE_URL` to that connection string (keep `sslmode=require`).
+3. Set a long random `JWT_SECRET` and set `CLIENT_ORIGIN` to your deployed frontend URL.
+4. From the `server` folder run `npm install`, then `npm start`.
+5. On the first successful connection, the backend creates the required tables automatically.
+
+For Render, add the same `DATABASE_URL`, `JWT_SECRET`, and `CLIENT_ORIGIN` under the service's Environment settings. Do not commit `server/.env`.

@@ -1,4 +1,3 @@
-const mongoose = require('mongoose');
 const Transaction = require('../models/Transaction');
 const { HttpError, wrap } = require('../middleware/error');
 const v = require('../middleware/validate');
@@ -38,7 +37,7 @@ exports.list = wrap(async (req, res) => {
     Transaction.find(filter).sort({ [sortField]: dir, createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
     Transaction.countDocuments(filter),
     Transaction.aggregate([
-      { $match: { ...filter, userId: new mongoose.Types.ObjectId(req.userId) } },
+      { $match: { ...filter, userId: req.userId } },
       { $group: { _id: null, sum: { $sum: '$amount' } } }
     ])
   ]);

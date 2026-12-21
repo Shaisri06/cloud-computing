@@ -12,7 +12,7 @@ const PORT = process.env.PORT || 5000;
 connectDB()
   .then(() => app.listen(PORT, () => console.log(`Personal Expense Tracker running at http://localhost:${PORT}`)))
   .catch((err) => {
-    console.error('Could not connect to MongoDB:', err.message);
-    console.error('Check that MongoDB is running and MONGODB_URI in server/.env is correct.');
+    console.error('Could not connect to NeonDB:', err.message);
+    console.error('Check that DATABASE_URL in server/.env is correct.');
     process.exit(1);
   });
