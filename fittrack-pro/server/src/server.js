@@ -5,7 +5,7 @@ if (!process.env.JWT_SECRET) {
 }
 const { exec } = require("child_process");
 const app = require("./app");
-const connectDB = require("./config/db");
+const { connect: connectDB } = require("./config/db");
 const PORT = process.env.PORT || 5000;
 
 // `npm run chrome` (or the start-fittrack.bat launcher) opens the app in Chrome automatically.
